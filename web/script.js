@@ -35,7 +35,7 @@ if (selectTime) {
 
     async function carregarTimes() {
         try {
-            const res = await fetch('http://127.0.0.1:8000/times');
+            const res = await fetch('https://brasileirao-serie-a-3xqa.onrender.com/times');
             const data = await res.json();
             
             selectTime.innerHTML = '';
@@ -53,7 +53,7 @@ if (selectTime) {
     async function carregarDadosTime() {
         const time = selectTime.value;
         try {
-            const response = await fetch(`http://127.0.0.1:8000/estatisticas/${time}`);
+            const response = await fetch(`https://brasileirao-serie-a-3xqa.onrender.com/estatisticas/${time}`);
             if(response.ok) {
                 const data = await response.json();
                 
@@ -158,7 +158,7 @@ if (btnSimular) {
 
         btnSimular.innerText = "PROCESSANDO...";
         try {
-            const response = await fetch(`http://127.0.0.1:8000/prever?chutes_alvo=${chutes}&precisao_passes=${passes}&posse_bola=${posse}&escanteios=${escanteios}&eh_mandante=${mando}`);
+            const response = await fetch(`https://brasileirao-serie-a-3xqa.onrender.com/prever?chutes_alvo=${chutes}&precisao_passes=${passes}&posse_bola=${posse}&escanteios=${escanteios}&eh_mandante=${mando}`);
             if(response.ok) {
                 const data = await response.json();
                 const prob = data.probabilidade_vitoria_percentual;
