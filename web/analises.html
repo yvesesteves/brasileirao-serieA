@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análises Gerais - Brasileirão Analytics</title>
+    <link rel="icon" type="image/png" href="img/brasileirao-logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-nav">
+            <img src="img/br-logo2.png" alt="Logo Brasileirão" onerror="this.style.display='none'">
+            <h1>Brasileirão <span>Série A</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">O Projeto</a>
+            <a href="analises.html" class="active" style="color: var(--neon-green);">Estatísticas Gerais</a>
+            <a href="times.html">Dashboard Equipes</a>
+            <a href="tecnicos.html">Técnicos & Tática</a>
+            <a href="simulador.html">Simulador IA</a>
+        </div>
+    </nav>
+
+<section class="content-section reveal" style="padding-top: 100px;">
+        <h2 class="section-title">Estatísticas <span>Gerais & Insights</span></h2>
+        
+        <div class="analise-grid-moderno">
+            
+            <div class="analise-card-moderno">
+                <h3>1. A Matriz de Correlação Tática</h3>
+                <p>Nossa primeira análise cruzou os dados táticos das equipes com os pontos ganhos. Diferente do senso comum, a estatística comprova que posses de bola extremamente altas possuem correlação negativa com a vitória. O modelo identifica o <em>Score Effect</em>: equipes perdendo acumulam passes inofensivos.</p>
+                <img src="img/graf_matriz.png" alt="Matriz de Correlação" onerror="this.style.display='none'">
+            </div>
+
+            <div class="analise-card-moderno">
+                <h3>2. A Inteligência Artificial (Random Forest)</h3>
+                <p>Durante a "Feature Selection", perguntamos à Inteligência Artificial quais estatísticas separam um time vencedor de um perdedor. A IA aprendeu a usar a Posse de Bola e Precisão de Passes como o melhor termômetro para identificar a postura tática (retranca vs desespero).</p>
+                <img src="img/graf_variaveis2.png" alt="Impacto das Variáveis" onerror="this.style.display='none'">
+            </div>
+
+            <div class="analise-card-moderno">
+                <h3>3. O Impacto da Pandemia no Mandante</h3>
+                <p>Historicamente, o apoio da torcida garante quase 50% de vitórias em casa. Porém, os dados revelam uma queda drástica neste aproveitamento durante os anos de 2020 e 2021, provando como o estádio vazio nivelou a dificuldade técnica do campeonato.</p>
+                <img src="img/graf_maior_apr.png" alt="Gráfico do Fator Casa" onerror="this.style.display='none'">
+            </div>
+
+            <div class="analise-card-moderno">
+                <h3>4. Os Melhores Visitantes da História</h3>
+                <p>Jogar fora de casa é o maior desafio do Brasileirão devido às longas viagens e torcida rival. O São Paulo lidera o ranking histórico com quase 45% de aproveitamento dos pontos disputados longe dos seus domínios na era dos pontos corridos.</p>
+                <img src="img/graf_visitantes.png" alt="Melhores Visitantes" onerror="this.style.display='none'">
+            </div>
+
+            <div class="analise-card-moderno">
+                <h3>5. A Evolução dos Gols (2003 - 2025)</h3>
+                <p>A média de gols do Brasileirão sofre oscilações interessantes. Nos primeiros anos (com mais clubes e rebaixamentos altos) a média beirava 3 gols por jogo. Com a estabilização tática, caiu para a casa de 2.4, sofrendo leves elevações recentes com a chegada de treinadores propositivos.</p>
+                <img src="img/graf_media_gols_ano.png" alt="Evolução de Gols" onerror="this.style.display='none'">
+            </div>
+
+            <div class="analise-card-moderno">
+                <h3>6. A Era do VAR na Disciplina</h3>
+                <p>O Árbitro de Vídeo alterou a dinâmica defensiva. Analisando a era Pré-VAR e Pós-VAR, nota-se uma mudança comportamental brutal: a tecnologia triplicou as marcações de faltas capitais e o número médio de expulsões por partida.</p>
+                <img src="img/graf_var.png" alt="Gráfico do VAR" onerror="this.style.display='none'">
+            </div>
+
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>

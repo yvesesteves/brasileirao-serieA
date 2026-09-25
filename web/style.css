@@ -1,0 +1,301 @@
+/* Paleta de Cores do Projeto */
+:root {
+    --bg-dark: #050810;
+    --card-bg: rgba(14, 20, 36, 0.6);
+    --neon-green: #d4f914; /* Cor vibrante estilo Brasileirão */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-glow: rgba(212, 249, 20, 0.2);
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    scroll-behavior: smooth;
+    /* Fundo com textura de grid sutil */
+    background-image: 
+        radial-gradient(circle at 50% 0%, #111a33 0%, transparent 60%),
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Scroll Reveal Animado */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(5, 8, 16, 0.85);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.logo-nav img { height: 35px; }
+.logo-nav h1 { font-size: 18px; margin: 0; font-weight: 700; }
+.logo-nav span { color: var(--neon-green); }
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.nav-links a:hover { color: var(--neon-green); }
+
+/* Hero Section (Menu Inicial) */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 60px;
+}
+.hero-logo { height: 120px; margin-bottom: 20px; filter: drop-shadow(0 0 20px var(--border-glow)); }
+.main-title { font-size: 48px; margin: 0 0 10px 0; font-weight: 800; }
+.main-title span { color: var(--text-muted); font-weight: 300; }
+.subtitle { font-size: 14px; letter-spacing: 3px; color: var(--text-muted); margin-bottom: 60px; }
+
+/* Menu Cards (Os 3 botões centrais) */
+.menu-cards { display: flex; gap: 30px; justify-content: center; }
+.menu-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 30px;
+    width: 220px;
+    text-decoration: none;
+    color: var(--text-main);
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+.menu-card:hover { transform: translateY(-10px); border-color: var(--neon-green); box-shadow: 0 10px 30px var(--border-glow); }
+.menu-card .icon { font-size: 40px; margin-bottom: 15px; }
+.menu-card h3 { margin: 0 0 10px 0; color: var(--neon-green); }
+.menu-card p { font-size: 12px; color: var(--text-muted); margin: 0; }
+
+.highlight-card { border-color: rgba(212, 249, 20, 0.4); box-shadow: 0 0 20px var(--border-glow); }
+
+/* Seções de Conteúdo */
+.content-section { padding: 100px 50px 50px; min-height: 80vh; max-width: 1200px; margin: 0 auto; }
+.section-title { text-align: center; font-size: 32px; margin-bottom: 50px; font-weight: 800; }
+.neon-text { color: var(--neon-green); }
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 35px;
+    backdrop-filter: blur(10px);
+}
+
+/* Grids */
+.dashboard-grid, .simulador-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.resumo-cards { display: flex; flex-direction: column; gap: 20px; }
+.mini-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.mini-card span { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+.mini-card h2 { font-size: 42px; margin: 10px 0 0; font-weight: 700; }
+
+/* Controles do Simulador */
+.slider-group { margin-bottom: 25px; }
+.slider-group label { display: block; margin-bottom: 10px; font-weight: 500; font-size: 14px; }
+input[type=range] { width: 100%; accent-color: var(--neon-green); cursor: pointer; }
+
+.modern-select {
+    width: 100%; padding: 12px; background: rgba(0,0,0,0.5); color: white;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; font-family: 'Montserrat', sans-serif;
+}
+
+.btn-simular {
+    width: 100%; padding: 15px; background: var(--neon-green); color: var(--bg-dark);
+    border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: 0.3s; margin-top: 15px; text-transform: uppercase; letter-spacing: 1px;
+}
+.btn-simular:hover { background: #bfe012; box-shadow: 0 0 20px var(--border-glow); }
+
+/* Resultado IA */
+.resultado-ia { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.circulo-resultado {
+    width: 200px; height: 200px; border-radius: 50%;
+    border: 6px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    margin: 30px 0; transition: 0.5s all;
+}
+.circulo-resultado h1 { font-size: 56px; margin: 0; font-weight: 800; }
+.analise-texto { text-align: center; color: var(--text-muted); line-height: 1.6; }
+
+/* --- ESTILOS DA SEÇÃO SOBRE (TCC) --- */
+.sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.sobre-grid p { line-height: 1.8; color: var(--text-muted); }
+.tech-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.tag { background: rgba(212, 249, 20, 0.1); color: var(--neon-green); border: 1px solid var(--neon-green); padding: 8px 15px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+.btn-scroll { display: inline-block; margin-top: 20px; color: var(--neon-green); text-decoration: none; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; border: 1px solid var(--border-glow); padding: 10px 25px; border-radius: 30px; transition: 0.3s; }
+.btn-scroll:hover { background: var(--neon-green); color: var(--bg-dark); }
+.section-title span { color: var(--neon-green); }
+
+/* --- ESTILOS DO DASHBOARD POWER BI --- */
+.dashboard-header { background: var(--card-bg); padding: 20px 30px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 30px; }
+.filtro-group { display: flex; align-items: center; gap: 15px; max-width: 400px; }
+.filtro-group label { font-weight: 700; color: var(--text-muted); }
+
+.powerbi-grid { display: grid; grid-template-columns: 1fr 2.5fr; gap: 25px; }
+.col-esquerda { display: flex; flex-direction: column; gap: 25px; }
+.col-direita { display: flex; flex-direction: column; gap: 25px; }
+
+.pb-card { padding: 20px; }
+.pb-card h4 { margin: 0 0 20px 0; color: var(--text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.kpi-box { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; text-align: center; }
+.kpi-box span { color: var(--text-muted); font-size: 12px; text-transform: uppercase; font-weight: 700;}
+.kpi-box h3 { color: var(--text-main); font-size: 32px; margin: 5px 0 0 0; }
+
+.formacao-card { text-align: center; }
+.formacao-card h2 { font-size: 48px; margin: 10px 0; }
+
+/* Tabela de Técnicos */
+.tecnicos-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.tecnicos-table th { text-align: left; color: var(--text-muted); font-size: 12px; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.tecnicos-table td { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 14px; }
+.tecnicos-table tr:last-child td { border-bottom: none; }
+
+/* --- ALINHAMENTOS DO DASHBOARD TIMES --- */
+.powerbi-grid-times { display: grid; grid-template-columns: 1.2fr 1fr 2fr; gap: 20px;}
+.stats-list { display: flex; flex-direction: column; gap: 15px; }
+.stat-item h3 { margin: 0; font-size: 28px; }
+.stat-item span { font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
+.cartoes-container { display: flex; justify-content: space-around; margin-top: 15px; }
+.cartoes-container span { font-size: 11px; color: var(--text-muted); text-transform: uppercase;}
+.h-100 { height: 100%; box-sizing: border-box; }
+
+/* --- LAYOUT DA PÁGINA DE ANÁLISES (Z-PATTERN) --- */
+.analise-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.analise-item {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+}
+
+/* Responsividade: Para telas grandes, divide meio a meio */
+@media (min-width: 900px) {
+    .analise-item {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    /* Inverte a ordem dos itens pares para o efeito Zigue-Zague */
+    .analise-item:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .analise-texto {
+        flex: 1;
+        padding: 0 20px;
+    }
+
+    .analise-imagem {
+        flex: 1.2;
+    }
+}
+
+.analise-imagem img {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: transform 0.3s ease;
+}
+
+.analise-imagem img:hover {
+    transform: scale(1.02);
+}
+
+
+/* --- LAYOUT DA PÁGINA DE ANÁLISES GERAIS --- */
+.analise-grid-moderno {
+    display: grid;
+    /* Cria colunas automáticas: se a tela for grande, ficam 2 ou 3 colunas. Se for celular, 1 coluna */
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.analise-card-moderno {
+    background: var(--card-bg);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.analise-card-moderno:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-green);
+    box-shadow: 0 10px 30px rgba(212, 249, 20, 0.1);
+}
+
+.analise-card-moderno h3 {
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--neon-green);
+}
+
+.analise-card-moderno p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.analise-card-moderno img {
+    width: 100%;
+    border-radius: 8px;
+    background-color: #050810; /* Fundo escuro para a imagem caso ela seja transparente */
+}

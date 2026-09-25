@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Preditiva - Brasileirão Analytics</title>
+    <link rel="icon" type="image/png" href="img/brasileirao-logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-nav">
+            <img src="img/logo1.png" alt="Logo Brasileirão" onerror="this.style.display='none'">
+            <h1>Brasileirão <span>Série A</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">O Projeto</a>
+            <a href="analises.html">Estatísticas Gerais</a>
+            <a href="times.html">Dashboard Equipes</a>
+            <a href="simulador.html" class="active">Simulador IA</a>
+        </div>
+    </nav>
+
+    <section class="content-section reveal" style="padding-top: 100px;">
+        <h2 class="section-title">Simulador <span>IA Preditiva</span></h2>
+        <div class="simulador-grid">
+            <div class="card controles-ia">
+                <h3>Ajustar Cenário Tático</h3>
+                
+                <div class="slider-group">
+                    <label>Chutes no Alvo: <span id="val-chutes" class="neon-text">6</span></label>
+                    <input type="range" id="inp-chutes" min="0" max="15" value="6">
+                </div>
+                
+                <div class="slider-group">
+                    <label>Posse de Bola (%): <span id="val-posse" class="neon-text">50</span></label>
+                    <input type="range" id="inp-posse" min="20" max="80" value="50">
+                </div>
+
+                <div class="slider-group">
+                    <label>Precisão de Passes (%): <span id="val-passes" class="neon-text">85</span></label>
+                    <input type="range" id="inp-passes" min="50" max="100" value="85">
+                </div>
+
+                <div class="slider-group">
+                    <label>Escanteios: <span id="val-escanteios" class="neon-text">5</span></label>
+                    <input type="range" id="inp-escanteios" min="0" max="20" value="5">
+                </div>
+
+                <div class="slider-group">
+                    <label>Mando de Campo:</label>
+                    <select id="inp-mando" class="modern-select">
+                        <option value="1">Jogando em Casa</option>
+                        <option value="0">Jogando Fora</option>
+                    </select>
+                </div>
+
+                <button class="btn-simular" onclick="calcularPrevisao()">Executar Simulação</button>
+            </div>
+
+            <div class="card resultado-ia">
+                <h3>Probabilidade de Vitória</h3>
+                <div class="circulo-resultado" id="anel-resultado">
+                    <h1 id="resultado-porcentagem">--%</h1>
+                </div>
+                <p id="resultado-texto" class="analise-texto">Aguardando entrada de dados na API...</p>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>

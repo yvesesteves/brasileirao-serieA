@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipes - Brasileirão Analytics</title>
+    <link rel="icon" type="image/png" href="img/brasileirao-logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-nav">
+            <img src="img/br-logo2.png" alt="Logo Brasileirão" onerror="this.style.display='none'">
+            <h1>Brasileirão <span>Série A</span></h1>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">O Projeto</a>
+            <a href="analises.html">Estatísticas Gerais</a>
+            <a href="times.html" class="active" style="color: var(--neon-green);">Análise por Equipe</a>
+            <a href="tecnicos.html">Técnicos</a>
+            <a href="simulador.html">Simulador IA</a>
+        </div>
+    </nav>
+
+    <section class="content-section" style="padding-top: 100px;">
+        <!-- Cabeçalho (Filtro e KPIs Totais) -->
+        <div class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="filtro-group">
+                <label>Selecione o Time:</label>
+                <select id="select-time" class="modern-select">
+                    <!-- Preenchido via API -->
+                </select>
+            </div>
+            <div class="kpi-row" style="gap: 15px; margin-top: 0;">
+                <div class="kpi-box" style="padding: 15px 30px;"><span>Partidas</span><h3 id="kpi-partidas">--</h3></div>
+                <div class="kpi-box" style="padding: 15px 30px;"><span>Gols a Favor</span><h3 id="kpi-gols-pro">--</h3></div>
+                <div class="kpi-box" style="padding: 15px 30px;"><span>Gols Contra</span><h3 id="kpi-gols-contra">--</h3></div>
+            </div>
+        </div>
+
+        <!-- Grid de 3 Colunas idêntico ao Power BI -->
+        <div class="powerbi-grid-times">
+            <!-- COLUNA ESQUERDA -->
+            <div class="col-esquerda">
+                <div class="card pb-card text-center">
+                    <h4>Aproveitamento Geral</h4>
+                    <canvas id="graficoAproveitamento"></canvas>
+                </div>
+                <div class="card pb-card text-center" style="margin-top: 20px;">
+                    <h4>Média de Posse de Bola</h4>
+                    <h2 id="kpi-posse" class="neon-text" style="font-size: 38px; margin: 10px 0;">--%</h2>
+                </div>
+            </div>
+
+            <!-- COLUNA MEIO -->
+            <div class="col-meio">
+                <div class="card pb-card text-center h-100">
+                    <h4 style="margin-bottom: 25px;">Estatísticas de Jogo</h4>
+                    <div class="stats-list">
+                        <div class="stat-item"><h3 id="kpi-prec-fin" class="neon-text">--%</h3><span>Precisão de Finalizações</span></div>
+                        <div class="stat-item"><h3 id="kpi-prec-pass" class="neon-text">--%</h3><span>Precisão de Passes</span></div>
+                        <div class="stat-item"><h3 id="kpi-escanteios" class="neon-text">--</h3><span>Escanteios Cobrados</span></div>
+                        <div class="stat-item"><h3 id="kpi-faltas" class="neon-text">--</h3><span>Faltas Cometidas</span></div>
+                        <div class="stat-item"><h3 id="kpi-impedimentos" class="neon-text">--</h3><span>Impedimentos Marcados</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA -->
+            <div class="col-direita">
+                <div style="display: flex; gap: 20px;">
+                    <div class="card pb-card text-center" style="flex: 1;">
+                        <h4>Formação Mais Usada</h4>
+                        <h2 id="txt-formacao" class="neon-text" style="font-size: 36px; margin: 10px 0;">--</h2>
+                    </div>
+                    <div class="card pb-card text-center" style="flex: 1;">
+                        <h4>Cartões Recebidos</h4>
+                        <div class="cartoes-container">
+                            <div><h3 id="kpi-amarelos" style="color: #f5c518; margin: 5px 0;">--</h3><span>Amarelos</span></div>
+                            <div><h3 id="kpi-vermelhos" style="color: #ef4444; margin: 5px 0;">--</h3><span>Vermelhos</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card pb-card" style="margin-top: 20px;">
+                    <h4>Posição por Temporada</h4>
+                    <canvas id="graficoLinhaPosicao"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
