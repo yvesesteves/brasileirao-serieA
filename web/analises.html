@@ -35,31 +35,43 @@
             </div>
 
             <div class="analise-card-moderno">
-                <h3>2. A Inteligência Artificial (Random Forest)</h3>
-                <p>Durante a "Feature Selection", perguntamos à Inteligência Artificial quais estatísticas separam um time vencedor de um perdedor. A IA aprendeu a usar a Posse de Bola e Precisão de Passes como o melhor termômetro para identificar a postura tática (retranca vs desespero).</p>
+                <h3>2. A Inteligência Artificial (Random Forest V2 com K-Fold)</h3>
+                <p>Para comprovar a estabilidade do modelo e evitar <em>Overfitting</em>, aplicamos a técnica estatística de <strong>Validação Cruzada (K-Fold = 5)</strong>, garantindo uma acurácia real de 72% com desvio padrão de apenas 1.4%. Além disso, a etapa de <em>Feature Selection</em> revelou um dado impressionante: o <strong>Mando de Campo (33.5%)</strong> possui praticamente o mesmo peso que a Qualidade das Finalizações (33.9%) para definir uma vitória no Campeonato Brasileiro.</p>
                 <img src="img/graf_variaveis2.png" alt="Impacto das Variáveis" onerror="this.style.display='none'">
             </div>
 
             <div class="analise-card-moderno">
-                <h3>3. O Impacto da Pandemia no Mandante</h3>
+                <h3>3. Teste de Algoritmos</h3>
+                <p>Para atestar o rigor científico da escolha do modelo preditivo, submetemos os dados a uma "Batalha de Algoritmos" utilizando Validação Cruzada (K-Fold=5). Testamos a estatística clássica (Regressão Logística), o aprendizado em comitê (Random Forest) e o estado da arte em competições de Machine Learning (XGBoost). O <strong>Random Forest</strong> sagrou-se vencedor com a maior acurácia média (71.90%), provando ser o algoritmo mais apto para decodificar o futebol brasileiro.</p>
+                <img src="img/graf_batalha_ml.png" alt="Batalha de Algoritmos" onerror="this.style.display='none'">
+            </div>
+
+            <div class="analise-card-moderno">
+                <h3>4. Abrindo a Caixa Preta (Explicabilidade SHAP)</h3>
+                <p>Para entender o <strong>raciocínio não-linear</strong> da Inteligência Artificial, utilizamos os Valores SHAP (SHapley Additive exPlanations). O gráfico revela insights valiosos: enquanto muitos chutes no alvo (vermelho) puxam a probabilidade drasticamente para a direita (vitória), números altos de <strong>Escanteios e Posse de Bola</strong> empurram o modelo para a esquerda (derrota). A IA aprendeu a isolar o desespero tático (o famoso "abafa") de uma dominância real.</p>
+                <img src="img/graf_shap.png" alt="Análise SHAP Values" onerror="this.style.display='none'">
+            </div>
+
+            <div class="analise-card-moderno">
+                <h3>5. O Impacto da Pandemia no Mandante</h3>
                 <p>Historicamente, o apoio da torcida garante quase 50% de vitórias em casa. Porém, os dados revelam uma queda drástica neste aproveitamento durante os anos de 2020 e 2021, provando como o estádio vazio nivelou a dificuldade técnica do campeonato.</p>
                 <img src="img/graf_maior_apr.png" alt="Gráfico do Fator Casa" onerror="this.style.display='none'">
             </div>
 
             <div class="analise-card-moderno">
-                <h3>4. Os Melhores Visitantes da História</h3>
+                <h3>6. Os Melhores Visitantes da História</h3>
                 <p>Jogar fora de casa é o maior desafio do Brasileirão devido às longas viagens e torcida rival. O São Paulo lidera o ranking histórico com quase 45% de aproveitamento dos pontos disputados longe dos seus domínios na era dos pontos corridos.</p>
                 <img src="img/graf_visitantes.png" alt="Melhores Visitantes" onerror="this.style.display='none'">
             </div>
 
             <div class="analise-card-moderno">
-                <h3>5. A Evolução dos Gols (2003 - 2025)</h3>
+                <h3>7. A Evolução dos Gols (2003 - 2025)</h3>
                 <p>A média de gols do Brasileirão sofre oscilações interessantes. Nos primeiros anos (com mais clubes e rebaixamentos altos) a média beirava 3 gols por jogo. Com a estabilização tática, caiu para a casa de 2.4, sofrendo leves elevações recentes com a chegada de treinadores propositivos.</p>
                 <img src="img/graf_media_gols_ano.png" alt="Evolução de Gols" onerror="this.style.display='none'">
             </div>
 
             <div class="analise-card-moderno">
-                <h3>6. A Era do VAR na Disciplina</h3>
+                <h3>8. A Era do VAR na Disciplina</h3>
                 <p>O Árbitro de Vídeo alterou a dinâmica defensiva. Analisando a era Pré-VAR e Pós-VAR, nota-se uma mudança comportamental brutal: a tecnologia triplicou as marcações de faltas capitais e o número médio de expulsões por partida.</p>
                 <img src="img/graf_var.png" alt="Gráfico do VAR" onerror="this.style.display='none'">
             </div>
