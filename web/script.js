@@ -230,21 +230,6 @@
 //     }
 // });
 
-// // ==========================================================
-// // MENU MOBILE (hbg)
-// // ==========================================================
-// document.addEventListener("DOMContentLoaded", () => {
-//     const mobileMenu = document.getElementById("mobile-menu");
-//     const navLinks = document.getElementById("nav-links");
-
-//     if (mobileMenu && navLinks) {
-//         mobileMenu.addEventListener("click", () => {
-//             mobileMenu.classList.toggle("active");
-//             navLinks.classList.toggle("active");
-//         });
-//     }
-// });
-
 // SITE ------------------
 
 // ==========================================================
@@ -477,17 +462,4 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-// ==========================================================
-// MENU MOBILE hbg
-// ==========================================================
-document.addEventListener("DOMContentLoaded", () => {
-    const mobileMenu = document.getElementById("mobile-menu");
-    const navLinks = document.getElementById("nav-links");
 
-    if (mobileMenu && navLinks) {
-        mobileMenu.addEventListener("click", () => {
-            mobileMenu.classList.toggle("active");
-            navLinks.classList.toggle("active");
-        });
-    }
-});
