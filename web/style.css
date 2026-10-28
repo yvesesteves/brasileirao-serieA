@@ -695,3 +695,105 @@ input[type=range] { width: 100%; accent-color: var(--neon-green); cursor: pointe
 .analise-imagem img {
     cursor: zoom-in; /* Ícone de lupa ao passar o mouse na página normal */
 }
+
+/* ==========================================================
+   RESPONSIVIDADE (MOBILE & TABLETS)
+   ========================================================== */
+
+/* Esconde o botão hamburger no PC */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    /* 1. Navbar e Menu Sanduíche */
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .menu-toggle {
+        display: flex; /* Mostra o botão hamburger no celular */
+        z-index: 1001;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Escondido fora da tela */
+        height: 100vh;
+        width: 250px;
+        background: rgba(5, 8, 16, 0.98);
+        backdrop-filter: blur(15px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+    }
+
+    /* Classe que o JS vai adicionar para mostrar o menu */
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links a {
+        margin: 20px 0;
+        font-size: 18px;
+    }
+
+    /* Animação do botão hamburger virando X */
+    .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); background: var(--neon-green); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); background: var(--neon-green); }
+
+    /* 2. Ajustes Gerais de Tipografia e Espaçamento */
+    .hero-section { padding-top: 100px; }
+    .main-title { font-size: 32px; }
+    .subtitle { font-size: 11px; letter-spacing: 1px; line-height: 1.5; padding: 0 10px; }
+    
+    .content-section { padding: 80px 20px 30px; }
+    .section-title { font-size: 26px; margin-bottom: 30px; }
+    
+    .card { padding: 20px; }
+    
+    /* 3. Ajustes de Grids (Empilhar tudo no celular) */
+    .menu-cards { flex-direction: column; align-items: center; }
+    .menu-card { width: 100%; max-width: 300px; }
+    
+    .sobre-grid, .simulador-grid, .powerbi-grid, .ia-kpi-grid, .zebras-grid { 
+        grid-template-columns: 1fr; 
+    }
+    
+    /* 4. Dashboard de Times (times.html) */
+    .powerbi-grid-times { 
+        grid-template-columns: 1fr; 
+    }
+    .filtro-group { flex-direction: column; align-items: flex-start; }
+    .kpi-row { grid-template-columns: 1fr; }
+    
+    .formacao-card h2 { font-size: 36px; }
+    
+    /* 5. Página de Análises (analises.html) */
+    .analise-item, .analise-item:nth-child(even) {
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+    .analise-texto h3 { font-size: 22px; }
+    
+    /* Ajuste para as tabelas da IA (simulador.html) não cortarem a tela */
+    .ia-table { font-size: 11px; }
+    .ia-table th, .ia-table td { padding: 8px 4px; }
+}

@@ -1,3 +1,18 @@
+// // ==========================================================
+// // MENU MOBILE (hbg)
+// // ==========================================================
+// document.addEventListener("DOMContentLoaded", () => {
+//     const mobileMenu = document.getElementById("mobile-menu");
+//     const navLinks = document.getElementById("nav-links");
+
+//     if (mobileMenu && navLinks) {
+//         mobileMenu.addEventListener("click", () => {
+//             mobileMenu.classList.toggle("active");
+//             navLinks.classList.toggle("active");
+//         });
+//     }
+// });
+
 // function reveal() {
 //     var reveals = document.querySelectorAll(".reveal");
 //     for (var i = 0; i < reveals.length; i++) {
@@ -216,6 +231,22 @@
 // });
 
 // SITE ------------------
+
+// ==========================================================
+// MENU MOBILE (hbg)
+// ==========================================================
+document.addEventListener("DOMContentLoaded", () => {
+    const mobileMenu = document.getElementById("mobile-menu");
+    const navLinks = document.getElementById("nav-links");
+
+    if (mobileMenu && navLinks) {
+        mobileMenu.addEventListener("click", () => {
+            mobileMenu.classList.toggle("active");
+            navLinks.classList.toggle("active");
+        });
+    }
+});
+
 function reveal() {
     var reveals = document.querySelectorAll(".reveal");
     for (var i = 0; i < reveals.length; i++) {
