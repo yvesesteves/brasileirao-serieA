@@ -176,8 +176,44 @@
 //         btnSimular.innerText = "EXECUTAR SIMULAÇÃO";
 //     }
 //     window.calcularPrevisao = calcularPrevisao;
+
+
 // }
 
+// // ==========================================================
+// // MODAL DE IMAGENS (PÁGINA DE ANÁLISES) - dar zoom nas imagens
+// // ==========================================================
+// function abrirModal(imgElement) {
+//     const modal = document.getElementById("modal-imagem");
+//     const imgModal = document.getElementById("img-ampliada");
+    
+//     if (modal && imgModal) {
+//         modal.style.display = "flex"; // Usa flex para centralizar
+//         imgModal.src = imgElement.src;
+//         // Pequeno atraso para a animação de opacidade funcionar
+//         setTimeout(() => {
+//             modal.style.opacity = "1";
+//         }, 10);
+//     }
+// }
+
+// function fecharModal() {
+//     const modal = document.getElementById("modal-imagem");
+//     if (modal) {
+//         modal.style.opacity = "0";
+//         // Aguarda a transição de opacidade antes de esconder de fato
+//         setTimeout(() => {
+//             modal.style.display = "none";
+//         }, 300);
+//     }
+// }
+
+// // Fechar o modal com a tecla ESC
+// document.addEventListener('keydown', function(event) {
+//     if (event.key === "Escape") {
+//         fecharModal();
+//     }
+// });
 
 // SITE ------------------
 function reveal() {
@@ -359,3 +395,38 @@ if (btnSimular) {
     }
     window.calcularPrevisao = calcularPrevisao;
 }
+
+// ==========================================================
+// MODAL DE IMAGENS (PÁGINA DE ANÁLISES) - dar zoom nas imagens
+// ==========================================================
+function abrirModal(imgElement) {
+    const modal = document.getElementById("modal-imagem");
+    const imgModal = document.getElementById("img-ampliada");
+    
+    if (modal && imgModal) {
+        modal.style.display = "flex"; // Usa flex para centralizar
+        imgModal.src = imgElement.src;
+        // Pequeno atraso para a animação de opacidade funcionar
+        setTimeout(() => {
+            modal.style.opacity = "1";
+        }, 10);
+    }
+}
+
+function fecharModal() {
+    const modal = document.getElementById("modal-imagem");
+    if (modal) {
+        modal.style.opacity = "0";
+        // Aguarda a transição de opacidade antes de esconder de fato
+        setTimeout(() => {
+            modal.style.display = "none";
+        }, 300);
+    }
+}
+
+// Fechar o modal com a tecla ESC
+document.addEventListener('keydown', function(event) {
+    if (event.key === "Escape") {
+        fecharModal();
+    }
+});

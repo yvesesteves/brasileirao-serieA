@@ -3,81 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Análises Gerais - Brasileirão Analytics</title>
-    <link rel="icon" type="image/png" href="img/brasileirao-logo.png">
-    <link rel="stylesheet" href="style.css">
+    <title>Análises — Brasileirão Série A</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <nav class="navbar">
         <div class="logo-nav">
-            <img src="img/br-logo2.png" alt="Logo Brasileirão" onerror="this.style.display='none'">
+            <img src="img/logo1.png" alt="Logo Brasileirão" onerror="this.style.display='none'">
             <h1>Brasileirão <span>Série A</span></h1>
         </div>
         <div class="nav-links">
             <a href="index.html">O Projeto</a>
             <a href="analises.html" class="active" style="color: var(--neon-green);">Estatísticas Gerais</a>
-            <a href="times.html">Dashboard Equipes</a>
+            <a href="times.html">Análise por Equipe</a>
             <a href="tecnicos.html">Técnicos & Tática</a>
             <a href="simulador.html">Simulador IA</a>
         </div>
     </nav>
 
-<section class="content-section reveal" style="padding-top: 100px;">
-        <h2 class="section-title">Estatísticas <span>Gerais & Insights</span></h2>
-        
-        <div class="analise-grid-moderno">
+    <div class="container" style="padding-top: 100px;">
+        <header class="page-header reveal active" style="text-align: center; margin-bottom: 50px;">
+            <h1 class="section-title">Descobertas <span>Estatísticas</span></h1>
+            <p style="color: var(--text-muted); max-width: 800px; margin: 0 auto;">Levantamento exploratório e modelagem preditiva sobre as 9.545 partidas disputadas na era dos pontos corridos (2003–2025).</p>
+        </header>
+
+        <!-- Container usando o layout em Zigue-Zague do CSS -->
+        <section class="analise-container">
             
-            <div class="analise-card-moderno">
-                <h3>1. A Matriz de Correlação Tática</h3>
-                <p>Nossa primeira análise cruzou os dados táticos das equipes com os pontos ganhos. Diferente do senso comum, a estatística comprova que posses de bola extremamente altas possuem correlação negativa com a vitória. O modelo identifica o <em>Score Effect</em>: equipes perdendo acumulam passes inofensivos.</p>
-                <img src="img/graf_matriz.png" alt="Matriz de Correlação" onerror="this.style.display='none'">
+            <!-- CARD 1 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">01. Mando de Campo</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">A Distribuição de Resultados em Casa</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">No consolidado histórico de 2003 a 2025, os mandantes venceram <strong>49,7%</strong> das partidas, contra <strong>26,4%</strong> de empates e <strong>23,9%</strong> de vitórias dos visitantes. Somando vitórias e empates, o time da casa pontua em <strong>76,1%</strong> das vezes em que entra em campo.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Além do apoio da torcida e da familiaridade com o gramado, esse índice reflete o desgaste logístico do campeonato: em um torneio de dimensões continentais, viagens longas reduzem o tempo de recuperação física e preparação entre as rodadas para quem atua fora.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_fator_casa.png" alt="Gráfico Fator Casa" onclick="abrirModal(this)">
+                </div>
             </div>
 
-            <div class="analise-card-moderno">
-                <h3>2. A Inteligência Artificial (Random Forest V2 com K-Fold)</h3>
-                <p>Para comprovar a estabilidade do modelo e evitar <em>Overfitting</em>, aplicamos a técnica estatística de <strong>Validação Cruzada (K-Fold = 5)</strong>, garantindo uma acurácia real de 72% com desvio padrão de apenas 1.4%. Além disso, a etapa de <em>Feature Selection</em> revelou um dado impressionante: o <strong>Mando de Campo (33.5%)</strong> possui praticamente o mesmo peso que a Qualidade das Finalizações (33.9%) para definir uma vitória no Campeonato Brasileiro.</p>
-                <img src="img/graf_variaveis2.png" alt="Impacto das Variáveis" onerror="this.style.display='none'">
+            <!-- CARD 2 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">02. Anomalia Histórica</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">O Efeito dos Portões Fechados na Pandemia</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Para isolar o peso real da arquibancada no mando de campo, as temporadas de <strong>2020 e 2021</strong> servem como um experimento natural, já que grande parte dos jogos ocorreu sem público devido às restrições sanitárias.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Enquanto a média histórica de vitórias dos mandantes gira em torno de 50%, a ausência de torcida derrubou essa taxa para a faixa de <strong>44% a 45%</strong> nos dois anos. Sem a pressão ambiental sobre o adversário e a arbitragem, atuar em casa perdeu parte relevante da sua vantagem competitiva.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_pandemia.png" alt="Gráfico Pandemia" onclick="abrirModal(this)">
+                </div>
             </div>
 
-            <div class="analise-card-moderno">
-                <h3>3. Teste de Algoritmos</h3>
-                <p>Para atestar o rigor científico da escolha do modelo preditivo, submetemos os dados a uma "Batalha de Algoritmos" utilizando Validação Cruzada (K-Fold=5). Testamos a estatística clássica (Regressão Logística), o aprendizado em comitê (Random Forest) e o estado da arte em competições de Machine Learning (XGBoost). O <strong>Random Forest</strong> sagrou-se vencedor com a maior acurácia média (71.90%), provando ser o algoritmo mais apto para decodificar o futebol brasileiro.</p>
-                <img src="img/graf_batalha_ml.png" alt="Batalha de Algoritmos" onerror="this.style.display='none'">
+            <!-- CARD 3 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">03. Aproveitamento como Mandante</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">Os Clubes Mais Fortes em seus Domínios</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Considerando apenas equipes com pelo menos 100 partidas em casa na Série A, o ranking de aproveitamento de pontos é liderado por <strong>Palmeiras (67,4%)</strong>, <strong>Flamengo (66,3%)</strong> e <strong>Grêmio (65,4%)</strong>, seguidos de perto por Internacional, São Paulo e Santos.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Na prática, conquistar dois terços dos pontos disputados no próprio estádio funciona como a base de sustentação para campanhas de título e vagas constantes na Copa Libertadores, compensando eventuais oscilações como visitante.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_maior_apr.png" alt="Gráfico Maior Aproveitamento" onclick="abrirModal(this)">
+                </div>
             </div>
 
-            <div class="analise-card-moderno">
-                <h3>4. Abrindo a Caixa Preta (Explicabilidade SHAP)</h3>
-                <p>Para entender o <strong>raciocínio não-linear</strong> da Inteligência Artificial, utilizamos os Valores SHAP (SHapley Additive exPlanations). O gráfico revela insights valiosos: enquanto muitos chutes no alvo (vermelho) puxam a probabilidade drasticamente para a direita (vitória), números altos de <strong>Escanteios e Posse de Bola</strong> empurram o modelo para a esquerda (derrota). A IA aprendeu a isolar o desespero tático (o famoso "abafa") de uma dominância real.</p>
-                <img src="img/graf_shap.png" alt="Análise SHAP Values" onerror="this.style.display='none'">
+            <!-- CARD 4 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">04. Desempenho Fora de Casa</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">Os Visitantes Mais Eficientes da Série A</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Pontuar longe de casa é o principal diferencial das equipes que disputam o topo da tabela. Aplicando o mesmo corte mínimo de 100 jogos como visitante, <strong>Palmeiras (43,5%)</strong>, <strong>Flamengo (42,9%)</strong> e <strong>São Paulo (42,4%)</strong> apresentam as melhores taxas de conversão de pontos.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">A comparação direta entre os dois gráficos mostra a dificuldade de jogar fora no Brasil: mesmo os líderes históricos como visitantes conquistam menos de 44% dos pontos disputados, um patamar inferior ao de qualquer mandante mediano da divisão.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_visitantes.png" alt="Gráfico Melhores Visitantes" onclick="abrirModal(this)">
+                </div>
             </div>
 
-            <div class="analise-card-moderno">
-                <h3>5. O Impacto da Pandemia no Mandante</h3>
-                <p>Historicamente, o apoio da torcida garante quase 50% de vitórias em casa. Porém, os dados revelam uma queda drástica neste aproveitamento durante os anos de 2020 e 2021, provando como o estádio vazio nivelou a dificuldade técnica do campeonato.</p>
-                <img src="img/graf_maior_apr.png" alt="Gráfico do Fator Casa" onerror="this.style.display='none'">
+            <!-- CARD 5 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">05. Evolução de Gols</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">A Variação na Média de Gols (2003–2025)</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">A série histórica da média de gols por partida retrata a mudança de perfil tático do futebol brasileiro ao longo de duas décadas. Nas primeiras edições (2003 a 2005), com campeonatos de 22 a 24 clubes e defesas menos compactas, as médias superavam <strong>2,90 gols por jogo</strong>.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">A década de 2010 marcou uma forte retração ofensiva, atingindo o piso histórico em <strong>2018 (2,18 gols/jogo)</strong>. A partir de 2019, porém, a adoção de linhas altas de marcação e o aumento dos acréscimos com o VAR elevaram novamente a produtividade ofensiva para a casa de <strong>2,5 a 2,6 gols por partida</strong>.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_media_gols_ano.png" alt="Gráfico Média de Gols" onclick="abrirModal(this)">
+                </div>
             </div>
 
-            <div class="analise-card-moderno">
-                <h3>6. Os Melhores Visitantes da História</h3>
-                <p>Jogar fora de casa é o maior desafio do Brasileirão devido às longas viagens e torcida rival. O São Paulo lidera o ranking histórico com quase 45% de aproveitamento dos pontos disputados longe dos seus domínios na era dos pontos corridos.</p>
-                <img src="img/graf_visitantes.png" alt="Melhores Visitantes" onerror="this.style.display='none'">
+            <!-- CARD 6 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">06. Tecnologia na Arbitragem</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">O Campeonato Pré-VAR vs. Pós-VAR</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">A introdução do árbitro de vídeo em <strong>2019</strong> alterou a distribuição de resultados e o controle disciplinar da Série A. No recorte Pós-VAR (2019–2025), a taxa de vitórias dos mandantes recuou de <strong>50,9% para 46,8%</strong>, enquanto a dos visitantes subiu de <strong>22,7% para 26,8%</strong>.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">No aspecto disciplinar, embora o número de cartões amarelos tenha permanecido estável, a média de <strong>cartões vermelhos por partida quase triplicou</strong>. Lances de força excessiva ou falta tática de último homem passaram a ser revisados em câmera lenta e punidos com expulsão de forma rigorosa.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_var.png" alt="Gráfico Impacto do VAR" onclick="abrirModal(this)">
+                </div>
             </div>
 
-            <div class="analise-card-moderno">
-                <h3>7. A Evolução dos Gols (2003 - 2025)</h3>
-                <p>A média de gols do Brasileirão sofre oscilações interessantes. Nos primeiros anos (com mais clubes e rebaixamentos altos) a média beirava 3 gols por jogo. Com a estabilização tática, caiu para a casa de 2.4, sofrendo leves elevações recentes com a chegada de treinadores propositivos.</p>
-                <img src="img/graf_media_gols_ano.png" alt="Evolução de Gols" onerror="this.style.display='none'">
+            <!-- CARD 7 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">07. Correlação de Pearson</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">Posse de Bola vs. Eficiência de Finalização</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">A matriz de correlação das partidas de 2015 a 2025 mostra que <strong>chutes no alvo</strong> possui a maior relação linear positiva com gols marcados (<strong>0,56</strong>) e pontos conquistados (<strong>0,39</strong>). Em contrapartida, a <strong>posse de bola</strong> apresenta correlação quase nula com gols (<strong>0,03</strong>) e levemente negativa com os pontos (<strong>-0,08</strong>).</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Na literatura de análise de desempenho, esse comportamento reflete o <em>Score Effect</em>: equipes que abrem vantagem costumam ceder a bola ao adversário para explorar o contra-ataque, enquanto o time que está perdendo acumula posse de bola improdutiva tentando furar o bloco defensivo.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_matriz.png" alt="Matriz de Correlação" onclick="abrirModal(this)">
+                </div>
             </div>
 
-            <div class="analise-card-moderno">
-                <h3>8. A Era do VAR na Disciplina</h3>
-                <p>O Árbitro de Vídeo alterou a dinâmica defensiva. Analisando a era Pré-VAR e Pós-VAR, nota-se uma mudança comportamental brutal: a tecnologia triplicou as marcações de faltas capitais e o número médio de expulsões por partida.</p>
-                <img src="img/graf_var.png" alt="Gráfico do VAR" onerror="this.style.display='none'">
+            <!-- CARD 8 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">08. Machine Learning</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">O Peso das Variáveis na IA</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Após a poda de variáveis colineares e a validação cruzada com <strong>K-Fold (K=5)</strong>, o modelo <strong>Random Forest V2</strong> atingiu <strong>71,90% de acurácia média</strong> sobre os 5.776 registros da era moderna.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">A extração de importância revela que o algoritmo fundamenta sua decisão primariamente na pontaria da equipe (<strong>Chutes no Alvo: 56,5%</strong>), utilizando a <strong>Posse de Bola (17,2%)</strong>, a <strong>Precisão de Passes (10,7%)</strong>, o <strong>Mando de Campo (9,6%)</strong> e os <strong>Escanteios (6,0%)</strong> como métricas de contexto tático.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_variaveis2.png" alt="Importância das Variáveis na IA" onclick="abrirModal(this)">
+                </div>
             </div>
 
-        </div>
-    </section>
+        </section>
+    </div>
+
+    <!-- Modal para zoom nas imagens -->
+    <div id="modal-imagem" class="modal" onclick="fecharModal()">
+        <span class="fechar-modal">&times;</span>
+        <img class="modal-conteudo" id="img-ampliada">
+    </div>
+    
+    <footer class="footer" style="text-align: center; padding: 30px; margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 13px;">
+        <p>Desenvolvido por <strong>Yves Yan Esteves Pereira</strong> — TCC Ciência da Computação (UFU) © 2026</p>
+    </footer>
+
     <script src="script.js"></script>
+
 </body>
 </html>

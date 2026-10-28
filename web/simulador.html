@@ -17,12 +17,14 @@
         <div class="nav-links">
             <a href="index.html">O Projeto</a>
             <a href="analises.html">Estatísticas Gerais</a>
-            <a href="times.html">Dashboard Equipes</a>
-            <a href="simulador.html" class="active">Simulador IA</a>
+            <a href="times.html">Análise por Equipe</a>
+            <a href="tecnicos.html">Técnicos & Tática</a>
+            <a href="simulador.html" class="active" style="color: var(--neon-green);">Simulador IA</a>
         </div>
     </nav>
 
-    <section class="content-section reveal" style="padding-top: 100px;">
+    <!-- SEÇÃO PRINCIPAL: SIMULADOR INTERATIVO -->
+    <section class="content-section reveal" style="padding-top: 100px; min-height: auto;">
         <h2 class="section-title">Simulador <span>IA Preditiva</span></h2>
         <div class="simulador-grid">
             <div class="card controles-ia">
@@ -68,6 +70,283 @@
             </div>
         </div>
     </section>
+
+    <!-- NOVA SEÇÃO: AUDITORIA DE PERFORMANCE E CASOS EXTREMOS DO MODELO -->
+    <section class="content-section reveal" style="padding-top: 40px;">
+        <h2 class="section-title">Auditoria do Modelo e <span>Limites da Previsibilidade</span></h2>
+        <p class="ia-subtitle">
+            Avaliação em Validação Cruzada (K-Fold = 5) sobre os <strong>5.776 registros</strong> da era moderna da Série A (2015–2025).
+        </p>
+
+        <!-- BLOCO 1: INTERSEÇÃO E CONCORDÂNCIA ENTRE OS MODELOS -->
+        <div class="ia-kpi-grid">
+            <div class="card ia-kpi-card">
+                <span class="ia-kpi-tag">Estabilidade (K-Fold = 5)</span>
+                <h2 class="neon-text">71,90%</h2>
+                <h4>Acurácia Média (Random Forest)</h4>
+                <p>Desempenho superior e consistente frente à Regressão Logística (<strong>71,52%</strong>) e ao XGBoost (<strong>71,50%</strong>), com desvio padrão de apenas 1,46%.</p>
+            </div>
+
+            <div class="card ia-kpi-card">
+                <span class="ia-kpi-tag">Interseção Linear vs. Bagging</span>
+                <h2 class="neon-text">93,46%</h2>
+                <h4>Concordância LR vs. Random Forest</h4>
+                <p>Os dois modelos tomam exatamente a mesma decisão em <strong>5.398 dos 5.776 jogos</strong>. Além disso, <strong>95,18%</strong> dos acertos do Random Forest (3.953 jogos) são idênticos aos da Regressão Logística.</p>
+            </div>
+
+            <div class="card ia-kpi-card">
+                <span class="ia-kpi-tag">Fronteira Determinística</span>
+                <h2 class="neon-text">83,95%</h2>
+                <h4>Consenso entre os 3 Algoritmos</h4>
+                <p>A alta convergência simultânea entre Regressão Logística, Random Forest e XGBoost comprova que a faixa de ~28% de erro reflete a imprevisibilidade natural do futebol, e não limitação algorítmica.</p>
+            </div>
+        </div>
+
+        <!-- BLOCO 2: BARRA DE PROPORÇÃO E MATRIZ DE CONFUSÃO -->
+        <div class="card ia-audit-card reveal">
+            <div class="ia-audit-header">
+                <div>
+                    <h3>Raio-X das Previsões: Padrão Tático vs. Zebras Estatísticas</h3>
+                    <p>Como o classificador se comportou diante dos resultados reais de campo nos 5.776 registros analisados.</p>
+                </div>
+                <div class="ia-audit-badges">
+                    <span class="badge-acerto">✔ 4.153 Acertos (71,90%)</span>
+                    <span class="badge-erro">✖ 1.623 Fora do Padrão (28,10%)</span>
+                </div>
+            </div>
+
+            <!-- Barra Visual 71.9% vs 28.1% -->
+            <div class="ia-progress-wrapper">
+                <div class="ia-progress-logic" style="width: 71.90%;">
+                    <span>71,90% Seguiram a Lógica Estatística (4.153)</span>
+                </div>
+                <div class="ia-progress-zebra" style="width: 28.10%;">
+                    <span>28,10% Zebras / Ruído (1.623)</span>
+                </div>
+            </div>
+
+            <!-- Os 4 Quadrantes da Matriz de Confusão -->
+            <div class="ia-confusion-grid">
+                <div class="confusion-box box-hit">
+                    <div class="confusion-top">
+                        <span class="confusion-type">Verdadeiros Negativos (Acerto)</span>
+                        <strong class="neon-text">56,68%</strong>
+                    </div>
+                    <h3>3.274 registros</h3>
+                    <p>Produção ofensiva insuficiente (probabilidade &lt; 50%) em que a equipe realmente empatou ou perdeu a partida.</p>
+                </div>
+
+                <div class="confusion-box box-hit">
+                    <div class="confusion-top">
+                        <span class="confusion-type">Verdadeiros Positivos (Acerto)</span>
+                        <strong class="neon-text">15,22%</strong>
+                    </div>
+                    <h3>879 registros</h3>
+                    <p>Domínio tático claro (probabilidade &ge; 50%) convertido em vitória confirmada ao apito final.</p>
+                </div>
+
+                <div class="confusion-box box-miss-fn">
+                    <div class="confusion-top">
+                        <span class="confusion-type">Falsos Negativos (Vitória Cirúrgica)</span>
+                        <strong class="amber-text">19,23%</strong>
+                    </div>
+                    <h3>1.111 registros</h3>
+                    <p>Equipes com baixo volume de jogo (ex.: 1 a 3 chutes no alvo), mas que foram letais nas poucas chances e venceram.</p>
+                </div>
+
+                <div class="confusion-box box-miss-fp">
+                    <div class="confusion-top">
+                        <span class="confusion-type">Falsos Positivos (Pressão sem Vitória)</span>
+                        <strong class="red-text">8,86%</strong>
+                    </div>
+                    <h3>512 registros</h3>
+                    <p>Equipes que empilharam finalizações e posse de bola (probabilidade &ge; 50%), mas pararam no goleiro adversário e tropeçaram.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCO 3: TABELAS DAS MAIORES ZEBRAS REAIS DO DATASET -->
+        <div class="zebras-grid reveal">
+            
+            <!-- TABELA 4A: DOMINOU MAS PERDEU -->
+            <div class="card zebra-card">
+                <div class="zebra-card-header">
+                    <span class="zebra-badge badge-red">Falsos Positivos Extremos</span>
+                    <h3>Top 5: Dominou as Estatísticas, mas Perdeu</h3>
+                    <p>Partidas em que o time da casa teve amplo volume ofensivo, recebeu alta probabilidade de vitória da IA, mas saiu derrotado.</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="ia-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Partida (Clube Analisado)</th>
+                                <th>Estatísticas</th>
+                                <th>Chance IA</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>25/09/23</td>
+                                <td>
+                                    <strong>América-MG</strong> 0 x 1 Vasco
+                                    <small>Mandante • Derrota</small>
+                                </td>
+                                <td>8 alvo • 33% posse • 74% passe • 3 esc</td>
+                                <td><span class="prob-pill pill-high">77,72%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(8, 33, 74, 3, 1)">Testar</button></td>
+                            </tr>
+                            <tr>
+                                <td>18/08/19</td>
+                                <td>
+                                    <strong>Fluminense</strong> 0 x 1 CSA
+                                    <small>Mandante • Derrota</small>
+                                </td>
+                                <td>12 alvo • 68% posse • 91% passe • 7 esc</td>
+                                <td><span class="prob-pill pill-high">72,59%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(12, 68, 91, 7, 1)">Testar</button></td>
+                            </tr>
+                            <tr>
+                                <td>02/11/25</td>
+                                <td>
+                                    <strong>Juventude</strong> 0 x 2 Palmeiras
+                                    <small>Mandante • Derrota</small>
+                                </td>
+                                <td>10 alvo • 51% posse • 88% passe • 4 esc</td>
+                                <td><span class="prob-pill pill-high">70,70%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(10, 51, 88, 4, 1)">Testar</button></td>
+                            </tr>
+                            <tr>
+                                <td>12/08/18</td>
+                                <td>
+                                    <strong>Sport</strong> 1 x 3 São Paulo
+                                    <small>Mandante • Derrota</small>
+                                </td>
+                                <td>7 alvo • 45% posse • 87% passe • 2 esc</td>
+                                <td><span class="prob-pill pill-high">69,91%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(7, 45, 87, 2, 1)">Testar</button></td>
+                            </tr>
+                            <tr>
+                                <td>25/06/23</td>
+                                <td>
+                                    <strong>Santos</strong> 2 x 3 Flamengo
+                                    <small>Mandante • Derrota</small>
+                                </td>
+                                <td>6 alvo • 32% posse • 80% passe • 2 esc</td>
+                                <td><span class="prob-pill pill-high">69,77%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(6, 32, 80, 2, 1)">Testar</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TABELA 4B: ESTATÍSTICAS MÍNIMAS MAS VENCEU -->
+            <div class="card zebra-card">
+                <div class="zebra-card-header">
+                    <span class="zebra-badge badge-amber">Falsos Negativos Extremos</span>
+                    <h3>Top 5: Eficiência Cirúrgica (Zebras Estatísticas)</h3>
+                    <p>Equipes visitantes que finalizaram apenas 1 a 3 vezes no alvo durante os 90 minutos, tinham menos de 9% de chance na IA, mas venceram.</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="ia-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Partida (Clube Analisado)</th>
+                                <th>Estatísticas</th>
+                                <th>Chance IA</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>06/06/21</td>
+                                <td>
+                                    Sport 0 x 1 <strong>Atlético-MG</strong>
+                                    <small>Visitante • Vitória</small>
+                                </td>
+                                <td>1 alvo • 52% posse • 87% passe • 7 esc</td>
+                                <td><span class="prob-pill pill-low">7,21%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(1, 52, 87, 7, 0)">Testar</button></td>
+                            </tr>
+                            <tr>
+                                <td>03/12/21</td>
+                                <td>
+                                    Chapecoense 0 x 1 <strong>Atlético-GO</strong>
+                                    <small>Visitante • Vitória</small>
+                                </td>
+                                <td>1 alvo • 57% posse • 84% passe • 4 esc</td>
+                                <td><span class="prob-pill pill-low">7,78%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(1, 57, 84, 4, 0)">Testar</button></td>
+                            </tr>
+                            <tr>
+                                <td>04/05/25</td>
+                                <td>
+                                    Vasco 0 x 1 <strong>Palmeiras</strong>
+                                    <small>Visitante • Vitória</small>
+                                </td>
+                                <td>2 alvo • 50% posse • 92% passe • 11 esc</td>
+                                <td><span class="prob-pill pill-low">7,80%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(2, 50, 92, 11, 0)">Testar</button></td>
+                            </tr>
+                            <tr>
+                                <td>28/08/22</td>
+                                <td>
+                                    Botafogo 0 x 1 <strong>Flamengo</strong>
+                                    <small>Visitante • Vitória</small>
+                                </td>
+                                <td>1 alvo • 55% posse • 79% passe • 4 esc</td>
+                                <td><span class="prob-pill pill-low">8,06%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(1, 55, 79, 4, 0)">Testar</button></td>
+                            </tr>
+                            <tr>
+                                <td>07/11/19</td>
+                                <td>
+                                    Botafogo 0 x 1 <strong>Flamengo</strong>
+                                    <small>Visitante • Vitória</small>
+                                </td>
+                                <td>3 alvo • 71% posse • 86% passe • 10 esc</td>
+                                <td><span class="prob-pill pill-low">8,34%</span></td>
+                                <td><button class="btn-testar-cenario" onclick="testarCenario(3, 71, 86, 10, 0)">Testar</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
     <script src="script.js"></script>
+    <script>
+        // Função auxiliar para carregar qualquer partida da tabela direto nos sliders do simulador
+        function testarCenario(chutes, posse, passes, escanteios, mando) {
+            document.getElementById('inp-chutes').value = chutes;
+            document.getElementById('val-chutes').innerText = chutes;
+
+            document.getElementById('inp-posse').value = posse;
+            document.getElementById('val-posse').innerText = posse;
+
+            document.getElementById('inp-passes').value = passes;
+            document.getElementById('val-passes').innerText = passes;
+
+            document.getElementById('inp-escanteios').value = escanteios;
+            document.getElementById('val-escanteios').innerText = escanteios;
+
+            document.getElementById('inp-mando').value = mando;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            calcularPrevisao();
+        }
+    </script>
+
+    <footer class="footer" style="text-align: center; padding: 30px; margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 13px;">
+        <p>Desenvolvido por <strong>Yves Yan Esteves Pereira</strong> — TCC Ciência da Computação (UFU) © 2026</p>
+    </footer>
+
 </body>
 </html>

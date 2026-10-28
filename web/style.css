@@ -299,3 +299,399 @@ input[type=range] { width: 100%; accent-color: var(--neon-green); cursor: pointe
     border-radius: 8px;
     background-color: #050810; /* Fundo escuro para a imagem caso ela seja transparente */
 }
+
+
+/* ==========================================================
+   ESTILOS DA AUDITORIA DO MODELO E ZEBRAS (SIMULADOR.HTML)
+   ========================================================== */
+
+.ia-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: -35px;
+    margin-bottom: 40px;
+    font-size: 15px;
+}
+
+/* Grid de 3 KPIs de Concordância */
+.ia-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.ia-kpi-card {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.ia-kpi-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-glow);
+}
+
+.ia-kpi-tag {
+    align-self: flex-start;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: var(--neon-green);
+    background: rgba(212, 249, 20, 0.08);
+    border: 1px solid rgba(212, 249, 20, 0.25);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.ia-kpi-card h2 {
+    font-size: 44px;
+    margin: 0 0 5px 0;
+    font-weight: 800;
+}
+
+.ia-kpi-card h4 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: var(--text-main);
+}
+
+.ia-kpi-card p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+/* Card Central: Raio-X e Matriz de Confusão */
+.ia-audit-card {
+    margin-bottom: 30px;
+}
+
+.ia-audit-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.ia-audit-header h3 {
+    margin: 0 0 5px 0;
+    font-size: 20px;
+}
+
+.ia-audit-header p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.ia-audit-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.badge-acerto {
+    background: rgba(212, 249, 20, 0.12);
+    color: var(--neon-green);
+    border: 1px solid rgba(212, 249, 20, 0.35);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.badge-erro {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Barra de Proporção 71.9% vs 28.1% */
+.ia-progress-wrapper {
+    display: flex;
+    width: 100%;
+    height: 36px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ia-progress-logic {
+    background: linear-gradient(90deg, #a3c208, var(--neon-green));
+    color: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.ia-progress-zebra {
+    background: rgba(239, 68, 68, 0.85);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* Grid dos 4 Quadrantes da Matriz */
+.ia-confusion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.confusion-box {
+    background: rgba(5, 8, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.box-hit { border-left: 3px solid var(--neon-green); }
+.box-miss-fn { border-left: 3px solid #f59e0b; }
+.box-miss-fp { border-left: 3px solid #ef4444; }
+
+.confusion-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.confusion-type {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.amber-text { color: #f59e0b; }
+.red-text { color: #ef4444; }
+
+.confusion-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    color: var(--text-main);
+}
+
+.confusion-box p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* Tabelas de Zebras Lado a Lado */
+.zebras-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 30px;
+}
+
+.zebra-card {
+    padding: 28px;
+}
+
+.zebra-card-header {
+    margin-bottom: 20px;
+}
+
+.zebra-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.badge-red {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-amber {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.zebra-card-header h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+}
+
+.zebra-card-header p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.ia-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ia-table th {
+    text-align: left;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ia-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    vertical-align: middle;
+}
+
+.ia-table tr:last-child td {
+    border-bottom: none;
+}
+
+.ia-table td small {
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.prob-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.pill-high {
+    background: rgba(212, 249, 20, 0.12);
+    color: var(--neon-green);
+    border: 1px solid rgba(212, 249, 20, 0.3);
+}
+
+.pill-low {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-testar-cenario {
+    background: transparent;
+    color: var(--neon-green);
+    border: 1px solid rgba(212, 249, 20, 0.4);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-testar-cenario:hover {
+    background: var(--neon-green);
+    color: var(--bg-dark);
+}
+
+@media (max-width: 768px) {
+    .zebras-grid {
+        grid-template-columns: 1fr;
+    }
+    .ia-progress-logic span, .ia-progress-zebra span {
+        font-size: 10px;
+    }
+}
+
+/* ==========================================================
+   MODAL PARA AMPLIAR IMAGENS (LIGHTBOX)
+   ========================================================== */
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(5, 8, 16, 0.95); /* Fundo muito escuro com leve transparência */
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: zoom-out; /* Ícone do mouse indicando que clicar fecha */
+}
+
+.modal-conteudo {
+    max-width: 90%;
+    max-height: 90vh;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+    object-fit: contain;
+    /* Animação de entrada da imagem */
+    animation: zoomIn 0.3s ease;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: var(--text-muted);
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.fechar-modal:hover,
+.fechar-modal:focus {
+    color: var(--neon-green);
+    text-decoration: none;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Indicador de clique na imagem miniatura */
+.analise-imagem img {
+    cursor: zoom-in; /* Ícone de lupa ao passar o mouse na página normal */
+}
