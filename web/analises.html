@@ -145,6 +145,19 @@
                 </div>
             </div>
 
+            <!-- CARD 9 -->
+            <div class="analise-item reveal">
+                <div class="analise-texto">
+                    <span class="tag">09. Explicabilidade (SHAP)</span>
+                    <h3 style="font-size: 28px; margin: 15px 0;">Como a IA Toma Decisões em Cada Partida</h3>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Enquanto o gráfico de importância geral mostra o peso de cada variável, a análise de valores <strong>SHAP</strong> revela a direção do impacto de cada estatística sobre a probabilidade de vitória (eixo horizontal), colorindo os valores altos em rosa e os baixos em azul.</p>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Os dados mostram que atuar em casa (<strong>eh_mandante</strong> em rosa) e acertar muitas finalizações (<strong>chutes_no_alvo</strong> em rosa) deslocam a probabilidade fortemente para a direita (vitória). Por outro lado, valores muito altos de <strong>escanteios</strong> e <strong>posse de bola</strong> (pontos rosas à esquerda do zero) reduzem a probabilidade estimada, demonstrando que o algoritmo aprendeu a identificar o volume estéril de equipes que pressionam de forma desorganizada quando estão em desvantagem no placar.</p>
+                </div>
+                <div class="analise-imagem">
+                    <img src="img/graf_shap.png" alt="Gráfico SHAP Summary Plot" onclick="abrirModal(this)">
+                </div>
+            </div>
+
         </section>
     </div>
 

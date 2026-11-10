@@ -86,27 +86,27 @@
             Avaliação em Validação Cruzada (K-Fold = 5) sobre os <strong>5.776 registros</strong> da era moderna da Série A (2015–2025).
         </p>
 
-        <!-- BLOCO 1: INTERSEÇÃO E CONCORDÂNCIA ENTRE OS MODELOS -->
+        <!-- BLOCO 1: RESUMO EXECUTIVO DA VALIDAÇÃO DO MODELO -->
         <div class="ia-kpi-grid">
+            <div class="card ia-kpi-card">
+                <span class="ia-kpi-tag">Amostra da Era Moderna</span>
+                <h2 class="neon-text">5.776</h2>
+                <h4>Registros Auditados (2015–2025)</h4>
+                <p>Recorte histórico com 100% de cobertura nas métricas táticas de precisão de passes, posse de bola, escanteios e finalizações no alvo.</p>
+            </div>
+
             <div class="card ia-kpi-card">
                 <span class="ia-kpi-tag">Estabilidade (K-Fold = 5)</span>
                 <h2 class="neon-text">71,90%</h2>
                 <h4>Acurácia Média (Random Forest)</h4>
-                <p>Desempenho superior e consistente frente à Regressão Logística (<strong>71,52%</strong>) e ao XGBoost (<strong>71,50%</strong>), com desvio padrão de apenas 1,46%.</p>
+                <p>Validado em 5 partições independentes (80% treino / 20% teste), superando a Regressão Logística (<strong>71,52%</strong>) e o XGBoost (<strong>71,50%</strong>).</p>
             </div>
 
             <div class="card ia-kpi-card">
-                <span class="ia-kpi-tag">Interseção Linear vs. Bagging</span>
+                <span class="ia-kpi-tag">Fronteira de Previsibilidade</span>
                 <h2 class="neon-text">93,46%</h2>
-                <h4>Concordância LR vs. Random Forest</h4>
-                <p>Os dois modelos tomam exatamente a mesma decisão em <strong>5.398 dos 5.776 jogos</strong>. Além disso, <strong>95,18%</strong> dos acertos do Random Forest (3.953 jogos) são idênticos aos da Regressão Logística.</p>
-            </div>
-
-            <div class="card ia-kpi-card">
-                <span class="ia-kpi-tag">Fronteira Determinística</span>
-                <h2 class="neon-text">83,95%</h2>
-                <h4>Consenso entre os 3 Algoritmos</h4>
-                <p>A alta convergência simultânea entre Regressão Logística, Random Forest e XGBoost comprova que a faixa de ~28% de erro reflete a imprevisibilidade natural do futebol, e não limitação algorítmica.</p>
+                <h4>Consenso entre Algoritmos</h4>
+                <p>Modelos de naturezas distintas tomam exatamente a mesma decisão em <strong>5.398 dos 5.776 jogos</strong>, provando que os ~28% de erro são zebras reais do campo.</p>
             </div>
         </div>
 
