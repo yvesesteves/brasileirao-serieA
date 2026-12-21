@@ -213,4 +213,31 @@ def obter_estatisticas_time(clube: str):
     df_pm = df_partidas[['ano', 'mandante', 'vencedor']].rename(columns={'mandante': 'time'})
     df_pm['pontos'] = np.where(df_pm['vencedor'] == df_pm['time'], 3, np.where(df_pm['vencedor'] == '-', 1, 0))
     df_pv = df_partidas[['ano', 'visitante', 'vencedor']].rename(columns={'visitante': 'time'})
-    df_pv['pontos'] = np.where(df_pv['venced
+    df_pv['pontos'] = np.where(df_pv['vencedor'] == df_pv['time'], 3, np.where(df_pv['vencedor'] == '-', 1, 0))
+
+    df_pts = pd.concat([df_pm, df_pv]).groupby(['ano', 'time'])['pontos'].sum().reset_index()
+    df_pts['posicao'] = df_pts.groupby('ano')['pontos'].rank(method='min', ascending=False).astype(int)
+    posicoes_time = df_pts[df_pts['time'] == clube].sort_values('ano')
+
+    return {
+        "geral": {
+            "partidas": total_jogos, "gols_pro": gols_pro, "gols_contra": gols_contra,
+            "vitorias": vitorias, "empates": empates, "derrotas": derrotas, "formacao": formacao_top, "posse_media": posse_media
+        },
+        "detalhes": {
+            "precisao_finalizacao": precisao_fin, "precisao_passes": precisao_pass, "escanteios": escanteios,
+            "faltas": faltas, "impedimentos": impedimentos, "amarelos": amarelos, "vermelhos": vermelhos
+        },
+        "tecnicos": lista_tecnicos,
+        "jogadores": dados_jogadores,
+        "historico_posicoes": {"anos": posicoes_time['ano'].tolist(), "posicoes": posicoes_time['posicao'].tolist()}
+    }
+
+@app.get("/prever")
+def prever_resultado(chutes_alvo: int, precisao_passes: float, posse_bola: float, escanteios: int, eh_mandante: int):
+    cenario = pd.DataFrame(
+        [[chutes_alvo, precisao_passes, posse_bola, escanteios, eh_mandante]],
+        columns=FEATURES_ML
+    )
+    prob_vitoria = modelo_ia.predict_proba(cenario)[0][1] * 100
+    return {"probabilidade_vitoria_percentual": round(float(prob_vitoria), 2)}
