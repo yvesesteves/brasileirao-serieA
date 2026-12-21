@@ -1,4 +1,4 @@
-# ⚽ ** Panorama do Brasileirão — Série A (2003–2025)** - Trabalho de Conclusão de Curso
+# ⚽ ** Panorama do Brasileirão — Série A (2003–2025) ** - Trabalho de Conclusão de Curso
 
 **Engenharia de Dados, Aprendizado de Máquina Supervisionado e Aplicação Web Full-Stack aplicados à análise histórica e predição de resultados do Campeonato Brasileiro da Série A.**
 
