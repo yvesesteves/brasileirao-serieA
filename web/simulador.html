@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IA Preditiva - Brasileirão Analytics</title>
+    <title>Simulador de Cenários Táticos - Brasileirão Analytics</title>
     <link rel="icon" type="image/png" href="img/brasileirao-logo.png">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
@@ -26,14 +26,18 @@
             <a href="index.html">O Projeto</a>
             <a href="analises.html">Estatísticas Gerais</a>
             <a href="times.html">Análise por Equipe</a>
-            <a href="tecnicos.html">Técnicos & Tática</a>
-            <a href="simulador.html" class="active" style="color: var(--neon-green);">Simulador IA</a>
+            <a href="tecnicos.html">Técnicos &amp; Tática</a>
+            <a href="simulador.html" class="active" style="color: var(--neon-green);">Simulador Tático</a>
         </div>
     </nav>
 
     <!-- SEÇÃO PRINCIPAL: SIMULADOR INTERATIVO -->
     <section class="content-section reveal" style="padding-top: 100px; min-height: auto;">
-        <h2 class="section-title">Simulador <span>IA Preditiva</span></h2>
+        <h2 class="section-title">Simulador de <span>Cenários Táticos</span> <span class="neon-text" style="font-size: 0.7em; vertical-align: super;">*</span></h2>
+        <p class="ia-subtitle" style="margin-bottom: 28px;">
+            Estimativa probabilística de vitória baseada no classificador <strong>Random Forest</strong> treinado sobre a era moderna da Série A (2015–2025).
+        </p>
+
         <div class="simulador-grid">
             <div class="card controles-ia">
                 <h3>Ajustar Cenário Tático</h3>
@@ -76,6 +80,19 @@
                 </div>
                 <p id="resultado-texto" class="analise-texto">Aguardando entrada de dados na API...</p>
             </div>
+        </div>
+
+        <!-- NOTA EXPLICATIVA (*): COMO A SIMULAÇÃO FUNCIONA E PADRÕES APRENDIDOS -->
+        <div style="margin-top: 24px; padding: 18px 22px; border-radius: 12px; background: rgba(212, 249, 20, 0.05); border: 1px solid rgba(212, 249, 20, 0.25); color: var(--text-muted); font-size: 13.5px; line-height: 1.65;">
+            <p style="margin: 0 0 10px 0;">
+                <strong class="neon-text">* Como funciona esta simulação?</strong>
+                Esta ferramenta <strong>não realiza previsão pré-jogo</strong> antes do apito inicial. Trata-se de um <strong>simulador de cenários táticos ("e se?")</strong> alimentado por um modelo supervisionado <em>Random Forest</em> (100 árvores, profundidade máxima 6), treinado com <strong>5.776 registros</strong> reais da Série A (2015–2025) para estimar a probabilidade histórica de vitória associada aos indicadores produzidos em campo.
+            </p>
+            <ul style="margin: 0; padding-left: 20px; display: grid; gap: 6px;">
+                <li><strong>Principais pilares da decisão:</strong> <em>chutes no alvo</em> (33,9%) e <em>mando de campo</em> (33,5%) concentram <strong>67,4%</strong> do peso do modelo e aumentam diretamente a probabilidade de vitória.</li>
+                <li><strong>Efeito de Placar (<em>Score Effect</em>):</strong> volumes extremos de <em>posse de bola</em> e <em>escanteios</em> podem <strong>reduzir</strong> a probabilidade estimada — nos dados reais, esse padrão costuma caracterizar equipes atrás no placar pressionando uma retranca fechada, enquanto times em vantagem tendem a controlar o jogo com posse equilibrada e contra-ataques.</li>
+                <li><strong>Interpretação das faixas e extremos:</strong> probabilidades abaixo de 50% indicam empate/derrota (com a zona entre <strong>35% e 49,9%</strong> refletindo cenários de equilíbrio). Combinações muito fora da distribuição histórica da Série A (como 0 chutes no alvo ou extremos simultâneos) caem em regiões raras das árvores e devem ser analisadas com cautela.</li>
+            </ul>
         </div>
     </section>
 
@@ -181,7 +198,7 @@
                 <div class="zebra-card-header">
                     <span class="zebra-badge badge-red">Falsos Positivos Extremos</span>
                     <h3>Top 5: Dominou as Estatísticas, mas Perdeu</h3>
-                    <p>Partidas em que o time da casa teve amplo volume ofensivo, recebeu alta probabilidade de vitória da IA, mas saiu derrotado.</p>
+                    <p>Partidas em que o time da casa teve amplo volume ofensivo, recebeu alta probabilidade de vitória do modelo, mas saiu derrotado.</p>
                 </div>
 
                 <div class="table-responsive">
@@ -191,7 +208,7 @@
                                 <th>Data</th>
                                 <th>Partida (Clube Analisado)</th>
                                 <th>Estatísticas</th>
-                                <th>Chance IA</th>
+                                <th>Chance Modelo</th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -256,7 +273,7 @@
                 <div class="zebra-card-header">
                     <span class="zebra-badge badge-amber">Falsos Negativos Extremos</span>
                     <h3>Top 5: Eficiência Cirúrgica (Zebras Estatísticas)</h3>
-                    <p>Equipes visitantes que finalizaram apenas 1 a 3 vezes no alvo durante os 90 minutos, tinham menos de 20% de chance na IA, mas venceram.</p>
+                    <p>Equipes visitantes que finalizaram apenas 1 a 3 vezes no alvo durante os 90 minutos, tinham menos de 20% de chance no modelo, mas venceram.</p>
                 </div>
 
                 <div class="table-responsive">
@@ -266,7 +283,7 @@
                                 <th>Data</th>
                                 <th>Partida (Clube Analisado)</th>
                                 <th>Estatísticas</th>
-                                <th>Chance IA</th>
+                                <th>Chance Modelo</th>
                                 <th></th>
                             </tr>
                         </thead>

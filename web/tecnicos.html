@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Técnicos - Brasileirão Analytics</title>
+    <title>Técnicos &amp; Jogadores - Brasileirão Analytics</title>
     <link rel="icon" type="image/png" href="img/brasileirao-logo.png">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
@@ -26,8 +26,8 @@
             <a href="index.html">O Projeto</a>
             <a href="analises.html">Estatísticas Gerais</a>
             <a href="times.html">Análise por Equipe</a>
-            <a href="tecnicos.html" class="active" style="color: var(--neon-green);">Técnicos & Tática</a>
-            <a href="simulador.html">Simulador IA</a>
+            <a href="tecnicos.html" class="active" style="color: var(--neon-green);">Técnicos &amp; Jogadores</a>
+            <a href="simulador.html">Simulador Tático</a>
         </div>
     </nav>
 
@@ -42,12 +42,18 @@
             </div>
         </div>
 
-        <!-- Grid idêntico à Imagem 2 -->
+        <!-- Aviso sobre a cobertura temporal -->
+        <div style="margin: 0 0 22px 0; padding: 12px 18px; border-radius: 10px; background: rgba(212, 249, 20, 0.06); border: 1px solid rgba(212, 249, 20, 0.28); color: var(--text-muted); font-size: 13px; line-height: 1.55;">
+            <strong class="neon-text">* Nota sobre a cobertura dos dados:</strong>
+            As métricas táticas e disciplinares coletivas correspondem à <strong>era moderna (2015–2025)</strong>; o histórico de <strong>técnicos</strong> e <strong>artilharia individual</strong> cobre o período de <strong>2014–2025</strong> (excluindo gols contra); e o ranking de <strong>cartões individuais por jogador</strong> cobre <strong>2014–2024</strong>. Clubes fora desses períodos exibem <strong>N/D</strong> ou ausência de registros.
+        </div>
+
+        <!-- Grid Tático e Técnicos -->
         <div class="powerbi-grid-times">
             <!-- COLUNA ESQUERDA -->
             <div class="col-esquerda">
                 <div class="card pb-card text-center" style="margin-top: 0;">
-                    <h4>Média de Posse de Bola</h4>
+                    <h4>Média de Posse de Bola <span class="neon-text">*</span></h4>
                     <h2 id="kpi-posse" class="neon-text" style="font-size: 48px; margin: 20px 0;">--%</h2>
                 </div>
             </div>
@@ -55,7 +61,7 @@
             <!-- COLUNA MEIO -->
             <div class="col-meio">
                 <div class="card pb-card text-center h-100">
-                    <h4 style="margin-bottom: 25px;">Estatísticas de Jogo</h4>
+                    <h4 style="margin-bottom: 25px;">Estatísticas de Jogo <span class="neon-text">*</span></h4>
                     <div class="stats-list">
                         <div class="stat-item"><h3 id="kpi-prec-fin" class="neon-text">--%</h3><span>Precisão de Finalizações</span></div>
                         <div class="stat-item"><h3 id="kpi-prec-pass" class="neon-text">--%</h3><span>Precisão de Passes</span></div>
@@ -70,11 +76,11 @@
             <div class="col-direita">
                 <div style="display: flex; gap: 20px;">
                     <div class="card pb-card text-center" style="flex: 1;">
-                        <h4>Formação Mais Usada</h4>
+                        <h4>Formação Mais Usada <span class="neon-text">*</span></h4>
                         <h2 id="txt-formacao" class="neon-text" style="font-size: 32px; margin: 10px 0;">--</h2>
                     </div>
                     <div class="card pb-card text-center" style="flex: 1;">
-                        <h4>Cartões Recebidos</h4>
+                        <h4>Cartões Recebidos <span class="neon-text">*</span></h4>
                         <div class="cartoes-container">
                             <div><h3 id="kpi-amarelos" style="color: #f5c518; margin: 5px 0;">--</h3><span>Amarelos</span></div>
                             <div><h3 id="kpi-vermelhos" style="color: #ef4444; margin: 5px 0;">--</h3><span>Vermelhos</span></div>
@@ -82,7 +88,7 @@
                     </div>
                 </div>
                 <div class="card pb-card" style="margin-top: 20px;">
-                    <h4>Aproveitamento por Técnico - Top 5 (2014 em diante)</h4>
+                    <h4>Aproveitamento por Técnico - Top 5 (2014–2025) <span class="neon-text">*</span></h4>
                     <table class="tecnicos-table">
                         <thead>
                             <tr>
@@ -98,6 +104,57 @@
                 </div>
             </div>
         </div>
+
+        <!-- NOVA SEÇÃO: DESTAQUES INDIVIDUAIS DE JOGADORES -->
+        <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+            <!-- TOP 5 ARTILHEIROS -->
+            <div class="card pb-card">
+                <h4>Top 5 Artilheiros do Clube (2014–2025) <span class="neon-text">*</span></h4>
+                <table class="tecnicos-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 48px;">#</th>
+                            <th>Jogador</th>
+                            <th style="text-align: right;">Gols</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-artilheiros">
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 18px;">Carregando artilharia...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- RECORDISTAS DE CARTÕES -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="card pb-card" style="flex: 1; border-left: 4px solid #f5c518; display: flex; flex-direction: column; justify-content: center;">
+                    <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #f5c518; font-weight: 700;">
+                        Mais Cartões Amarelos (2014–2024) *
+                    </span>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px;">
+                        <h3 id="jog-amarelo-nome" style="margin: 0; font-size: 20px; line-height: 1.3;">--</h3>
+                        <div style="text-align: right; flex-shrink: 0;">
+                            <h2 id="jog-amarelo-qtd" style="color: #f5c518; font-size: 36px; margin: 0;">--</h2>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Amarelos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card pb-card" style="flex: 1; border-left: 4px solid #ef4444; display: flex; flex-direction: column; justify-content: center;">
+                    <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #ef4444; font-weight: 700;">
+                        Mais Cartões Vermelhos (2014–2024) *
+                    </span>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px;">
+                        <h3 id="jog-vermelho-nome" style="margin: 0; font-size: 20px; line-height: 1.3;">--</h3>
+                        <div style="text-align: right; flex-shrink: 0;">
+                            <h2 id="jog-vermelho-qtd" style="color: #ef4444; font-size: 36px; margin: 0;">--</h2>
+                            <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Vermelhos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <footer class="footer" style="text-align: center; padding: 30px; margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); font-size: 13px;">
@@ -105,7 +162,5 @@
     </footer>
 
     <script src="script.js"></script>
-
-
 </body>
 </html>

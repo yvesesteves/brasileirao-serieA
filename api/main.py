@@ -25,6 +25,8 @@ app.add_middleware(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CAMINHO_MODELO = os.path.join(BASE_DIR, '../data/processed/modelo_random_forest_v2.pkl')
 CAMINHO_DADOS = os.path.join(BASE_DIR, '../data/processed/brasileirao_consolidado.csv')
+CAMINHO_GOLS = os.path.join(BASE_DIR, '../data/processed/gols_consolidado.csv')
+CAMINHO_CARTOES = os.path.join(BASE_DIR, '../data/processed/cartoes_consolidado.csv')
 
 modelo_ia = joblib.load(CAMINHO_MODELO)
 df_jogos = pd.read_csv(CAMINHO_DADOS)
@@ -32,13 +34,69 @@ df_jogos = pd.read_csv(CAMINHO_DADOS)
 # Dataframe limpo apenas para calcular tabela de classificação
 df_partidas = df_jogos.drop_duplicates(subset=['ID']).copy()
 
+# ==========================================================
+# CARREGAMENTO E HIGIENIZAÇÃO DE GOLS E CARTÕES INDIVIDUAIS
+# ==========================================================
+df_gols_raw = pd.read_csv(CAMINHO_GOLS)
+df_cartoes_raw = pd.read_csv(CAMINHO_CARTOES)
+
+# Gols (2014–2025): remove bloco duplicado de 2025 (ID >= 10000) e gols contra
+df_gols = df_gols_raw[
+    (df_gols_raw['partida_id'] < 10000) &
+    (df_gols_raw['tipo_de_gol'].fillna('') != 'Gol Contra') &
+    (df_gols_raw['atleta'].notna())
+].copy()
+
+df_gols['atleta_clean'] = df_gols['atleta'].astype(str).str.strip()
+df_gols['atleta_key'] = df_gols['atleta_clean'].str.lower()
+mapa_nomes_gols = (
+    df_gols.groupby('atleta_key')['atleta_clean']
+    .agg(lambda s: s.value_counts().index[0])
+    .to_dict()
+)
+df_gols['atleta_padrao'] = df_gols['atleta_key'].map(mapa_nomes_gols)
+
+# Cartões individuais (2014–2024)
+df_cartoes = df_cartoes_raw[df_cartoes_raw['atleta'].notna()].copy()
+df_cartoes['atleta_clean'] = df_cartoes['atleta'].astype(str).str.strip()
+df_cartoes['atleta_key'] = df_cartoes['atleta_clean'].str.lower()
+mapa_nomes_cartoes = (
+    df_cartoes.groupby('atleta_key')['atleta_clean']
+    .agg(lambda s: s.value_counts().index[0])
+    .to_dict()
+)
+df_cartoes['atleta_padrao'] = df_cartoes['atleta_key'].map(mapa_nomes_cartoes)
+
+# Compatibilidade caso chegue grafia antiga de clube
+ALIASES_CLUBE = {
+    "Botafogo-RJ": "Botafogo",
+    "Bragantino": "Red Bull Bragantino",
+}
+
+def obter_lider_cartao(df_sub: pd.DataFrame, tipo_cartao: str):
+    contagem = df_sub[df_sub['cartao'] == tipo_cartao]['atleta_padrao'].value_counts()
+    if contagem.empty:
+        return None
+    max_qtd = int(contagem.iloc[0])
+    lideres = contagem[contagem == max_qtd].index.tolist()
+    if len(lideres) <= 2:
+        texto_atleta = " / ".join(lideres)
+    else:
+        restantes = len(lideres) - 2
+        sufixo = "outro" if restantes == 1 else "outros"
+        texto_atleta = f"{lideres[0]}, {lideres[1]} (+{restantes} {sufixo})"
+    return {
+        "atleta": texto_atleta,
+        "quantidade": max_qtd
+    }
+
 @app.get("/times")
 def listar_times():
     clubes = sorted(list(set(df_partidas['mandante'].unique()) | set(df_partidas['visitante'].unique())))
     return {"times": clubes}
 
 # ==========================================================
-# ROTA 2: DASHBOARD DE TIMES (Com Tratamento de Nulos N/D)
+# ROTA 2: DASHBOARD DE TIMES, TÉCNICOS E JOGADORES
 # ==========================================================
 @app.get("/estatisticas/{clube}")
 def obter_estatisticas_time(clube: str):
@@ -79,11 +137,11 @@ def obter_estatisticas_time(clube: str):
     faltas = int(df_clube['faltas'].sum()) if df_clube['faltas'].sum() > 0 else "N/D"
     impedimentos = int(df_clube['impedimentos'].sum()) if df_clube['impedimentos'].sum() > 0 else "N/D"
     
-    # Cartões sempre existiram, então podemos mandar os números reais
+    # Cartões coletivos
     amarelos = int(df_clube['cartao_amarelo'].sum())
     vermelhos = int(df_clube['cartao_vermelho'].sum())
     
-    # Técnicos (Exige mínimo de 5 jogos para não quebrar times com poucas passagens na Série A)
+    # Técnicos (Exige mínimo de 5 jogos)
     tecnicos_list = np.where(df_clube['mandante'] == clube, df_clube['tecnico_mandante'], df_clube['tecnico_visitante'])
     df_tec = pd.DataFrame({'tecnico': tecnicos_list, 'vencedor': df_clube['vencedor']})
     df_tec = df_tec[(df_tec['tecnico'] != 'Não Registrado') & (df_tec['tecnico'].notna())]
@@ -99,6 +157,21 @@ def obter_estatisticas_time(clube: str):
         tecnicos = df_tec.groupby('tecnico').apply(calc_aprov).reset_index()
         if 'jogos' in tecnicos.columns:
             lista_tecnicos = tecnicos[tecnicos['jogos'] >= 5].sort_values('aproveitamento', ascending=False).head(5).to_dict(orient='records')
+
+    # Destaques individuais de jogadores (Artilharia 2014–2025 e Cartões 2014–2024)
+    clube_ind = ALIASES_CLUBE.get(clube, clube)
+    gols_clube = df_gols[df_gols['clube'] == clube_ind]
+    top_artilheiros = [
+        {"atleta": atleta, "gols": int(qtd)}
+        for atleta, qtd in gols_clube['atleta_padrao'].value_counts().head(5).items()
+    ]
+
+    cartoes_clube = df_cartoes[df_cartoes['clube'] == clube_ind]
+    dados_jogadores = {
+        "top_artilheiros": top_artilheiros,
+        "mais_amarelos": obter_lider_cartao(cartoes_clube, "Amarelo"),
+        "mais_vermelhos": obter_lider_cartao(cartoes_clube, "Vermelho"),
+    }
     
     # Posições por ano
     df_pm = df_partidas[['ano', 'mandante', 'vencedor']].rename(columns={'mandante': 'time'})
@@ -120,6 +193,7 @@ def obter_estatisticas_time(clube: str):
             "faltas": faltas, "impedimentos": impedimentos, "amarelos": amarelos, "vermelhos": vermelhos
         },
         "tecnicos": lista_tecnicos,
+        "jogadores": dados_jogadores,
         "historico_posicoes": {"anos": posicoes_time['ano'].tolist(), "posicoes": posicoes_time['posicao'].tolist()}
     }
 

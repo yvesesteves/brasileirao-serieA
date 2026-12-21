@@ -27,8 +27,8 @@
             <a href="index.html">O Projeto</a>
             <a href="analises.html">Estatísticas Gerais</a>
             <a href="times.html" class="active" style="color: var(--neon-green);">Análise por Equipe</a>
-            <a href="tecnicos.html">Técnicos & Tática</a>
-            <a href="simulador.html">Simulador IA</a>
+            <a href="tecnicos.html">Técnicos &amp; Tática</a>
+            <a href="simulador.html">Simulador Tático</a>
         </div>
     </nav>
 
@@ -48,6 +48,12 @@
             </div>
         </div>
 
+        <!-- Aviso sobre a cobertura temporal da Era Moderna -->
+        <div style="margin: 0 0 22px 0; padding: 12px 18px; border-radius: 10px; background: rgba(212, 249, 20, 0.06); border: 1px solid rgba(212, 249, 20, 0.28); color: var(--text-muted); font-size: 13px; line-height: 1.55;">
+            <strong class="neon-text">* Nota sobre a cobertura dos dados:</strong>
+            Partidas, gols, aproveitamento geral e posição por temporada abrangem todo o período dos pontos corridos (<strong>2003–2025</strong>). Já os indicadores marcados com <strong class="neon-text">*</strong> (posse de bola, estatísticas detalhadas de jogo, formação tática e cartões) estão disponíveis exclusivamente para a <strong>era moderna (2015–2025)</strong>; clubes que não disputaram a Série A nesse intervalo exibem <strong>N/D</strong> (ou ausência de registros) por indisponibilidade dessas métricas nas súmulas anteriores.
+        </div>
+
         <!-- Grid de 3 Colunas idêntico ao Power BI -->
         <div class="powerbi-grid-times">
             <!-- COLUNA ESQUERDA -->
@@ -57,7 +63,7 @@
                     <canvas id="graficoAproveitamento"></canvas>
                 </div>
                 <div class="card pb-card text-center" style="margin-top: 20px;">
-                    <h4>Média de Posse de Bola</h4>
+                    <h4>Média de Posse de Bola <span class="neon-text">*</span></h4>
                     <h2 id="kpi-posse" class="neon-text" style="font-size: 38px; margin: 10px 0;">--%</h2>
                 </div>
             </div>
@@ -65,7 +71,7 @@
             <!-- COLUNA MEIO -->
             <div class="col-meio">
                 <div class="card pb-card text-center h-100">
-                    <h4 style="margin-bottom: 25px;">Estatísticas de Jogo</h4>
+                    <h4 style="margin-bottom: 25px;">Estatísticas de Jogo <span class="neon-text">*</span></h4>
                     <div class="stats-list">
                         <div class="stat-item"><h3 id="kpi-prec-fin" class="neon-text">--%</h3><span>Precisão de Finalizações</span></div>
                         <div class="stat-item"><h3 id="kpi-prec-pass" class="neon-text">--%</h3><span>Precisão de Passes</span></div>
@@ -80,11 +86,11 @@
             <div class="col-direita">
                 <div style="display: flex; gap: 20px;">
                     <div class="card pb-card text-center" style="flex: 1;">
-                        <h4>Formação Mais Usada</h4>
+                        <h4>Formação Mais Usada <span class="neon-text">*</span></h4>
                         <h2 id="txt-formacao" class="neon-text" style="font-size: 36px; margin: 10px 0;">--</h2>
                     </div>
                     <div class="card pb-card text-center" style="flex: 1;">
-                        <h4>Cartões Recebidos</h4>
+                        <h4>Cartões Recebidos <span class="neon-text">*</span></h4>
                         <div class="cartoes-container">
                             <div><h3 id="kpi-amarelos" style="color: #f5c518; margin: 5px 0;">--</h3><span>Amarelos</span></div>
                             <div><h3 id="kpi-vermelhos" style="color: #ef4444; margin: 5px 0;">--</h3><span>Vermelhos</span></div>
